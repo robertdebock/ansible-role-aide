@@ -10,6 +10,12 @@ _aide_init_command:
 
 aide_init_command: "{{ _aide_init_command[ansible_facts['os_family']] | default(_aide_init_command['default']) }}"
 
+_aide_check_command:
+  default: aide --check
+  Debian: aide --check --config /etc/aide/aide.conf
+
+aide_check_command: "{{ _aide_check_command[ansible_facts['os_family']] | default(_aide_check_command['default']) }}"
+
 _aide_db_new:
   default: /var/lib/aide/aide.db.new.gz
   Debian: /var/lib/aide/aide.db.new

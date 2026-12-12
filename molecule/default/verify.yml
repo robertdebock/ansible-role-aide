@@ -2,8 +2,22 @@
 - name: Verify
   hosts: all
   become: true
-  gather_facts: false
+  gather_facts: true
 
   tasks:
     - name: Check if connection still works
       ansible.builtin.ping:
+
+    - name: Read the crontab of root
+      ansible.builtin.command:
+        cmd: crontab -l
+      register: aide_verify_crontab
+      changed_when: false
+
+    - name: Test that the cron job points to the configuration on Debian
+      ansible.builtin.assert:
+        that:
+          - "'--config /etc/aide/aide.conf' in aide_verify_crontab.stdout"
+        quiet: true
+      when:
+        - ansible_facts['os_family'] == 'Debian'

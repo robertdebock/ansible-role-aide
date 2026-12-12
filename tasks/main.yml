@@ -16,5 +16,5 @@
 - name: Schedule aide check
   ansible.builtin.cron:
     name: aide check
-    job: aide --check
+    job: "{{ aide_check_command }}"
     special_time: daily
